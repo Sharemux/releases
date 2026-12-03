@@ -1,0 +1,1 @@
+{"compose_sha256":"fe12275b94506ac0e9ae7be609e87bba6c22acd11fcb557684a707414b5a5837","images":{"sharemux":"sha256:7f42c3ca722355c1d53ce83d387eab66be8f13073dc061c8a42e9b9d5ce90a29"},"issued_at":"2026-12-03T19:37:38Z","key_fingerprint_sha256":"c2885eed8b83016d0a5fcb4913ddd2680b0d80526e819b2e22e6ae3efcd3df6a","schema":"sharemux-nas-update/v1","version":"0.2.45"}
