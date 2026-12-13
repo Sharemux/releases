@@ -22,21 +22,15 @@ docker compose create installation && docker compose cp installation:/opt/sharem
 
 ## NAS ou Linux avec Docker géré par un administrateur
 
-Hôte x86-64 avec Docker Compose et FUSE 3. [Préparer les droits et ouvrir l’assistant à distance](installation-avancee.md#pr%C3%A9parer-le-nas).
+Hôte x86-64 avec Docker Compose et FUSE 3. Ouvrez un [terminal sur le NAS](installation-avancee.md#acc%C3%A9der-%C3%A0-lassistant-%C3%A0-distance) avec votre compte habituel autorisé à utiliser `sudo`. Placez-vous dans le dossier du YAML et exécutez cette ligne.
 
-1. L’administrateur extrait le paquet dans un dossier accessible au compte Sharemux.
+```sh
+sudo docker compose create installation && sudo docker compose cp installation:/opt/sharemux/installation . && sh installation/installer.sh --nas --no-browser
+```
 
-   ```sh
-   sudo docker compose create installation && sudo docker compose cp installation:/opt/sharemux/installation .
-   ```
+`sudo` sert à préparer le paquet avec Docker. L’assistant tourne sous le compte de la session. [Si l’installation signale un problème de droits](installation-avancee.md#si-le-montage-signale-un-probl%C3%A8me-de-droits).
 
-2. Dans le même dossier, lancez l’assistant sous le compte Sharemux.
-
-   ```sh
-   sh installation/installer.sh --nas --no-browser
-   ```
-
-3. Ouvrez le lien affiché et terminez l’assistant. L’administrateur importe ensuite le `compose-nas.yaml` généré, avec le nom de projet indiqué, dans **Docker → Project → Create** sur UGOS. Sur un serveur Linux, il lance `sudo docker compose -f /chemin/compose-nas.yaml up -d`. Gardez l’assistant actif.
+Terminez l’assistant, puis importez le `compose-nas.yaml` généré dans **Docker → Project → Create** sur UGOS avec le nom de projet indiqué. Sur Linux, démarrez le projet avec `sudo docker compose -f /chemin/compose-nas.yaml up -d`. Gardez l’assistant ouvert.
 
 Le parcours NAS a été testé sur Debian. L’essai de bout en bout sur UGOS reste à faire.
 

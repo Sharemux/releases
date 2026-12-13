@@ -14,17 +14,25 @@ Votre compte doit avoir accès au moteur Docker via le socket système. Le parco
 
 ## Préparer le NAS
 
+Sur UGOS, Docker s’installe depuis **App Center**. Le mode NAS utilise la même interface Docker pour démarrer le projet généré par l’assistant. [Mode d’emploi Docker d’UGREEN](https://ai.ugreen.com/blogs/knowledge/docker-docker-compose-ugreen-nas)
+
+### Si le montage signale un problème de droits
+
+Faites les vérifications ci-dessous si le lanceur ou l’assistant signale un blocage. Une configuration FUSE déjà opérationnelle et des dossiers accessibles permettent de passer directement à l’installation.
+
 L’administrateur prépare FUSE et active `user_allow_other` dans `/etc/fuse.conf`. Le compte Sharemux doit pouvoir ouvrir `/dev/fuse`, traverser le chemin jusqu’au paquet extrait, écrire dans le dossier parent choisi pour la bibliothèque et lire ses dossiers partagés. Le service média doit pouvoir traverser le chemin du montage et lire les fichiers qui y sont présentés.
 
-Si seul l’administrateur a accès au terminal du NAS, il peut lancer cette même commande sous le compte Sharemux avec `sudo -H -u compte-sharemux -- sh installation/installer.sh --nas --no-browser`.
+Si Sharemux utilise un compte dédié qui n’a pas accès à `sudo`, l’administrateur exécute les deux commandes Docker dans un dossier accessible à ce compte. Il peut ensuite y lancer l’assistant avec `sudo -H -u compte-sharemux -- sh installation/installer.sh --nas --no-browser`.
 
-Gardez le lanceur actif. Depuis un autre ordinateur, ouvrez un deuxième terminal et établissez un tunnel SSH avec un compte autorisé à se connecter au NAS. Le tunnel transmet les ports locaux de l’assistant et du tableau de bord. Remplacez `utilisateur@adresse-du-nas` et, si besoin, adaptez le port SSH `22`. Laissez ce terminal ouvert puis utilisez dans votre navigateur l’adresse affichée par le lanceur. [Accès SSH sur UGOS](https://ai.ugreen.com/blogs/how-to/connect-nas-ssh-root-access)
+### Accéder à l’assistant à distance
+
+Depuis votre ordinateur, cette connexion ouvre le terminal du NAS et rend l’assistant accessible dans votre navigateur. Remplacez `utilisateur@adresse-du-nas` et adaptez le port SSH `22` si nécessaire. Exécutez la commande d’installation dans ce terminal et ouvrez le lien qu’elle affiche. Gardez la session ouverte pendant la configuration. [Accès SSH sur UGOS](https://ai.ugreen.com/blogs/how-to/connect-nas-ssh-root-access)
 
 ```sh
-ssh -p 22 -N -L 127.0.0.1:18765:127.0.0.1:18765 -L 127.0.0.1:18766:127.0.0.1:18766 utilisateur@adresse-du-nas
+ssh -p 22 -L 127.0.0.1:18765:127.0.0.1:18765 -L 127.0.0.1:18766:127.0.0.1:18766 utilisateur@adresse-du-nas
 ```
 
-Dans l’assistant, choisissez la destination de la bibliothèque et vos éventuels partages. L’administrateur vérifie les images et les montages dans `compose-nas.yaml` avant de l’appliquer. Sur UGOS, Docker s’installe depuis **App Center**. [Mode d’emploi Docker d’UGREEN](https://ai.ugreen.com/blogs/knowledge/docker-docker-compose-ugreen-nas)
+Dans l’assistant, choisissez la destination de la bibliothèque et vos éventuels partages. L’administrateur vérifie les images et les montages dans `compose-nas.yaml` avant de l’appliquer.
 
 Pour une reprise après redémarrage, configurez le lancement automatique de l’assistant sous le même compte dans le gestionnaire de services du NAS ou du serveur. Après un changement de partage qui modifie les montages Docker, l’administrateur relit et réimporte le YAML dans le même projet. Conservez les dossiers de données persistants.
 
