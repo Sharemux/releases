@@ -4,7 +4,7 @@
 
 ## Windows avec Docker Desktop
 
-Utilisez Docker Desktop en mode **Linux containers**. Installez une distribution WSL 2, comme Ubuntu ou Debian, puis activez son accès dans **Settings → Resources → WSL Integration**.
+Utilisez Windows x64, Docker Desktop en mode **Linux containers** et le moteur **Use WSL 2 based engine** dans **Settings → General**. Installez une distribution WSL 2, comme Ubuntu ou Debian. Ouvrez-la une première fois pour créer votre compte Linux, puis activez son accès dans **Settings → Resources → WSL Integration**. [Configuration de Docker Desktop avec WSL 2](https://docs.docker.com/desktop/features/wsl/)
 
 Dans PowerShell, exécutez les commandes suivantes dans l’ordre.
 
@@ -14,9 +14,11 @@ docker compose cp installation:/opt/sharemux/installation .
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\installation\installer.ps1
 ```
 
+Si WinFsp est absent, le lanceur l’installe pour monter la bibliothèque sous Windows. Validez la demande d’autorisation de Windows. Si le lanceur indique qu’un redémarrage est nécessaire, redémarrez Windows puis relancez la dernière commande.
+
 ## Linux avec accès à Docker
 
-Installez Docker Compose et FUSE 3 sur un hôte x86-64. Lancez l’assistant sous votre compte habituel, avec accès à Docker.
+Sur Linux x86-64, installez Docker Compose et FUSE 3. Votre compte habituel doit pouvoir utiliser le moteur Docker local via son socket système. Si Docker est administré par un autre compte ou demande `sudo`, suivez le parcours NAS ci-dessous.
 
 ```sh
 docker compose create installation
@@ -26,26 +28,28 @@ sh installation/installer.sh
 
 ## NAS ou Linux avec Docker géré par un administrateur
 
-Ce parcours utilise Docker Compose, FUSE 3 et un hôte x86-64. Il a été testé sur Debian. L’essai dans le gestionnaire graphique d’UGOS reste à faire.
+Ce parcours utilise Docker Compose, FUSE 3 et un hôte x86-64. Il a été testé sur Debian. L’essai de bout en bout sur UGOS reste à faire.
 
-1. L’administrateur extrait le paquet depuis le dossier de téléchargement. Les commandes ci-dessous correspondent à un NAS où Docker requiert `sudo`.
+1. L’administrateur extrait le paquet depuis un dossier accessible au compte Sharemux. Les commandes ci-dessous correspondent à un NAS où Docker requiert `sudo`. Sur UGOS, l’application Docker s’installe depuis **App Center**. [Mode d’emploi Docker d’UGREEN](https://ai.ugreen.com/blogs/knowledge/docker-docker-compose-ugreen-nas)
 
    ```sh
    sudo docker compose create installation
    sudo docker compose cp installation:/opt/sharemux/installation .
    ```
 
-2. L’administrateur prépare FUSE et active `user_allow_other` dans `/etc/fuse.conf`. Le compte Sharemux doit pouvoir écrire dans le dossier parent choisi pour la bibliothèque et lire ses dossiers partagés. Le service média doit pouvoir traverser le chemin du montage et lire les fichiers qui y sont présentés.
+2. L’administrateur prépare FUSE et active `user_allow_other` dans `/etc/fuse.conf`. Le compte Sharemux doit pouvoir ouvrir `/dev/fuse`, traverser le chemin jusqu’au paquet extrait, écrire dans le dossier parent choisi pour la bibliothèque et lire ses dossiers partagés. Le service média doit pouvoir traverser le chemin du montage et lire les fichiers qui y sont présentés.
 3. Depuis le même dossier, le compte ordinaire lance l’assistant.
 
    ```sh
    sh installation/installer.sh --nas --no-browser
    ```
 
-4. Ouvrez l’adresse affichée dans le terminal. Depuis un autre ordinateur, utilisez un tunnel SSH vers les ports locaux de l’assistant et du tableau de bord, puis ouvrez cette même adresse sur votre ordinateur. Remplacez `utilisateur@adresse-du-nas` par votre accès SSH.
+   Si seul l’administrateur a accès au terminal du NAS, il peut lancer cette même commande sous le compte Sharemux avec `sudo -H -u compte-sharemux -- sh installation/installer.sh --nas --no-browser`.
+
+4. Gardez le lanceur actif. Depuis un autre ordinateur, ouvrez un deuxième terminal et établissez un tunnel SSH avec un compte autorisé à se connecter au NAS. Le tunnel transmet les ports locaux de l’assistant et du tableau de bord. Remplacez `utilisateur@adresse-du-nas` et, si besoin, adaptez le port SSH `22`. Laissez ce terminal ouvert puis utilisez dans votre navigateur l’adresse affichée par le lanceur. [Accès SSH sur UGOS](https://ai.ugreen.com/blogs/how-to/connect-nas-ssh-root-access)
 
    ```sh
-   ssh -N -L 18765:127.0.0.1:18765 -L 18766:127.0.0.1:18766 utilisateur@adresse-du-nas
+   ssh -p 22 -N -L 127.0.0.1:18765:127.0.0.1:18765 -L 127.0.0.1:18766:127.0.0.1:18766 utilisateur@adresse-du-nas
    ```
 
 5. Dans l’assistant, choisissez la destination de la bibliothèque et vos éventuels partages. Le tableau de bord affiche le nom du projet et le chemin du fichier `compose-nas.yaml`. L’administrateur vérifie les images et les montages déclarés, puis importe le YAML en utilisant le nom proposé dans **Docker → Project → Create** sur UGOS. Sur Linux, il peut appliquer sa copie avec Docker Compose.
@@ -93,4 +97,4 @@ La protection arrête Jellyfin pendant un démontage géré par Sharemux. Les au
 
 ## Mettre Sharemux à jour
 
-Consultez les notes de la version cible, puis téléchargez le YAML de cette release. Fermez proprement le lanceur, actualisez le paquet d’installation depuis le nouveau YAML et relancez sous le même compte, avec le même dossier de données. En mode NAS, l’administrateur suit les consignes de la version et applique le projet Compose à mettre à jour en conservant les données persistantes.
+Consultez les notes de la version cible. Fermez proprement le lanceur et remplacez le `compose.yaml` de téléchargement par celui de la nouvelle release. Rejouez les commandes d’extraction de votre parcours depuis ce dossier. Relancez sous le même compte, avec le même dossier de données et, sous Windows, la même distribution WSL. En mode NAS, l’administrateur suit les consignes de la version pour appliquer le nouveau projet Compose en conservant les données persistantes.
