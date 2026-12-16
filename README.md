@@ -4,7 +4,7 @@ Sharemux permet à des participants de partager leurs médias sur un réseau pri
 
 ## Installer Sharemux
 
-- NAS ou serveur Linux x86-64 · [Télécharger Sharemux 0.2.48](https://github.com/Sharemux/releases/releases/download/v0.2.48/compose.yaml) · [Guide NAS](https://github.com/Sharemux/releases/blob/v0.2.48/docs/installation-nas-0.2.48.md)
+- NAS ou serveur Linux x86-64 · [Télécharger Sharemux 0.2.49](https://github.com/Sharemux/releases/releases/tag/v0.2.49) · [Guide NAS](https://github.com/Sharemux/releases/blob/v0.2.49/docs/installation-nas-0.2.49.md)
 - Windows et installation classique · [Télécharger Sharemux 0.2.47](https://github.com/Sharemux/releases/releases/download/v0.2.45-docker-r2/compose.yaml) · [Guide d’installation classique](docs/installation.md)
 
 Un responsable Sharemux approuve la demande d’inscription sur le réseau privé.
