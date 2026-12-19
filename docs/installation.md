@@ -17,7 +17,7 @@ Le tableau de bord vous informe lorsqu'une nouvelle version est disponible. Term
 
 Si le bouton n’apparaît pas, consultez la [configuration des mises à jour Docker](#mise-à-jour-nas--détails).
 
-Pour une installation d’une version antérieure, consultez les [consignes de migration de la release](https://github.com/Sharemux/releases/releases/tag/v0.2.51-docker-r2).
+Pour une installation d’une version antérieure, consultez les [consignes de migration](https://github.com/Sharemux/releases/blob/v0.2.51-docker-r2/docs/installation-nas-0.2.51-technical.md#transition-dune-installation-0250-avec-gestionnaire).
 
 ShareMux est prévu pour les NAS et serveurs Linux x86-64 compatibles. Le parcours est testé sur Debian. La validation sur les NAS UGreen et Synology reste à réaliser.
 
