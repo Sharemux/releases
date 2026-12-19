@@ -4,12 +4,12 @@ Pour une nouvelle installation sur NAS ou Linux, utilisez la version NAS actuell
 
 ## Installation sur NAS ou Linux
 
-1. Téléchargez [compose.yaml](https://github.com/Sharemux/releases/download/v0.2.51-docker-r2/compose.yaml).
+1. Téléchargez [compose.yaml](https://github.com/Sharemux/releases/releases/download/v0.2.52/compose.yaml).
 2. Dans le gestionnaire de fichiers de votre NAS, créez un dossier vide « Bibliothèque ShareMux ». Vos films et séries restent dans leur dossier habituel.
 3. Ouvrez le gestionnaire Docker de votre NAS. Créez un projet et importez le fichier Compose. Indiquez l'adresse de votre NAS, le dossier de vos médias, le dossier de la bibliothèque et le compte qui possède le dossier de bibliothèque. [Aide pour renseigner ces réglages](#réglages-du-projet-nas).
 4. Démarrez le projet. Dans les journaux (Logs) du service assistant, ouvrez le lien d'inscription et suivez les étapes affichées à l'écran.
 
-Une fois votre inscription approuvée, vous pouvez accéder au tableau de bord et utiliser votre bibliothèque.
+Une fois votre inscription approuvée, vous pouvez utiliser votre bibliothèque. Si votre NAS utilise un RAID, ShareMux peut tester le volume à partir des médias partagés.
 
 ## Mises à jour NAS
 
@@ -25,7 +25,7 @@ ShareMux est prévu pour les NAS et serveurs Linux x86-64 compatibles. Le parcou
 <details>
 <summary>Voir les instructions pour ShareMux 0.2.47</summary>
 
-Téléchargez le [fichier Compose de ShareMux 0.2.47](https://github.com/Sharemux/releases/download/v0.2.45-docker-r2/compose.yaml) dans un dossier, puis ouvrez un terminal dans ce dossier. Ces instructions concernent le lanceur classique.
+Téléchargez le [fichier Compose de ShareMux 0.2.47](https://github.com/Sharemux/releases/releases/download/v0.2.45-docker-r2/compose.yaml) dans un dossier, puis ouvrez un terminal dans ce dossier. Ces instructions concernent le lanceur classique.
 
 ### Windows avec Docker Desktop
 
@@ -89,6 +89,8 @@ Dans les paramètres du projet Docker ou dans le fichier Compose, renseignez les
 Pour les deux identifiants numériques, ouvrez une session de terminal sur le NAS avec le compte concerné et exécutez `id -u` puis `id -g`. Si vous ne disposez pas d'un accès au terminal, demandez ces valeurs à l'administrateur du NAS. Les valeurs par défaut sont 1000 et 1000 et ne conviennent que si elles correspondent au compte choisi.
 
 Le dossier de bibliothèque doit appartenir à ce compte, avec des droits 0755 ou 0700. Configurez deux dossiers distincts et existants, sans lien symbolique, hors des dossiers système. Consultez les conditions de montage ci-dessous pour les autres cas.
+
+Si le lien d'accès a déjà été utilisé ou si vous changez de navigateur, ouvrez le terminal du conteneur `assistant` et exécutez `python3 -m sharesmux_installer.launch_console --renew`. Ouvrez le nouveau lien affiché. Le projet reste en fonctionnement.
 
 Pour effectuer les contrôles indépendants ou utiliser les outils techniques, télécharger le [kit de vérification signé](#vérification-des-fichiers) dans un dossier neuf. Suivre les instructions OpenSSL des sommes signées à l'aide de la clé publique de confiance préexistante. Après authentification des outils, vérifier le manifeste signé et l’empreinte du Compose. Créer avant l’import les deux dossiers dédiés et vérifier leurs chemins canoniques sur le NAS. Le Compose refuse de créer automatiquement un chemin hôte manquant. Sur Linux, exécuter l’outil de contrôle déjà authentifié avec python3 -I -B nas_standard_paths.py --project-dir <dossier-du-projet> --library <dossier-bibliothèque> --media <dossier-médias>. Indiquer des chemins absolus ou relatifs au projet. Pour un gestionnaire graphique, confirmer ces mêmes conditions dans la gestion des dossiers du NAS avant l’import. Importer le YAML dans un nouveau projet Docker sur le NAS. Ne modifier que les paramètres d'installation (adresse locale du NAS, UID/GID, dossier des médias et dossier de bibliothèque). Choisir des chemins canoniques distincts, appartenant au compte défini, sans lien symbolique, dossier système ni montage imbriqué inscriptible sous les sources. Garder le dossier de bibliothèque dédié, appartenant à l’UID/GID configuré, avec des droits sans écriture pour le groupe ou les autres (0755 ou 0700 sous Linux) ; monter les médias en lecture seule. Ouvrir l'adresse affichée dans les journaux de l'assistant et terminer l'inscription. Sur Linux, dans le dossier du projet, `docker compose up -d`. Sur UGOS ouvrir Docker → Project → Create. Sur Synology utiliser Container Manager → Project. Vérifier les prérequis de chaque modèle/version. Utiliser le parcours par digest ci-dessous si le gestionnaire ne sait pas appliquer correctement le projet complet.
 
@@ -205,7 +207,7 @@ Le Compose de la release officielle suffit à la procédure d’installation sta
 ### Vérification cryptographique
 
 
-Obtenir la clé publique du projet par un canal de confiance préexistant. Télécharger le [kit de vérification signé](https://raw.githubusercontent.com/Sharemux/releases/v0.2.51-docker-r2/verification/nas-standard/0.2.51/verification-kit.zip). Extraire ses onze fichiers dans un dossier neuf sur un poste Linux de confiance. Conserver la clé de confiance en dehors de ce dossier. Exécuter les commandes du système suivant avant tout programme téléchargé. Le contenu du dossier doit correspondre exactement aux onze fichiers du kit, sans sous-répertoire ni lien symbolique.
+Obtenir la clé publique du projet par un canal de confiance préexistant. Télécharger le [kit de vérification signé](https://raw.githubusercontent.com/Sharemux/releases/v0.2.52/verification/nas-standard/0.2.52/verification-kit.zip). Extraire ses onze fichiers dans un dossier neuf sur un poste Linux de confiance. Conserver la clé de confiance en dehors de ce dossier. Exécuter les commandes du système suivant avant tout programme téléchargé. Le contenu du dossier doit correspondre exactement aux onze fichiers du kit, sans sous-répertoire ni lien symbolique.
 
 ```sh
 set -eu
