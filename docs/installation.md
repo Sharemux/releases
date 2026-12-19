@@ -1,4 +1,4 @@
-# Installer ShareMux
+# Installer Sharemux
 
 Pour une nouvelle installation sur NAS ou Linux, utilisez la version NAS actuelle. Pour Windows ou une installation classique, consultez la section correspondante ci-dessous.
 
@@ -13,7 +13,9 @@ Une fois votre inscription approuvée, vous pouvez utiliser votre bibliothèque.
 
 ## Mises à jour NAS
 
-Le tableau de bord vous informe lorsqu'une nouvelle version est disponible. Terminez vos lectures, sauvegardez vos données, puis téléchargez le nouveau Compose et appliquez-le au projet existant dans le gestionnaire Docker. Conservez son nom, ses réglages et ses données. [Aide pour les mises à jour](#mise-à-jour-nas--détails).
+Le tableau de bord vous informe lorsqu'une nouvelle version est disponible. Terminez vos lectures, sauvegardez vos données et lancez la mise à jour du projet depuis le gestionnaire Docker de votre NAS. Conservez son nom, ses réglages et ses données.
+
+Si le bouton n’apparaît pas, consultez la [configuration des mises à jour Docker](#mise-à-jour-nas--détails).
 
 Pour une installation d’une version antérieure, consultez les [consignes de migration de la release](https://github.com/Sharemux/releases/releases/tag/v0.2.51-docker-r2).
 
@@ -106,7 +108,7 @@ Le dashboard affiche « À jour », « Version X disponible — Mettre à jour d
 
 Parcours de référence : utiliser le nouveau Compose épinglé au digest vérifié, dans le même projet et avec les mêmes variables et dossiers de données. Le contrôle de signature et d'empreinte du Compose s'effectue sur un poste de confiance avant l'import. Le gestionnaire natif applique cette définition au projet existant ; en CLI `docker compose pull` puis `docker compose up -d` (recréer explicitement l'ensemble du projet si certains services restent sur l'ancienne image ou si le rôle ShareMux s’est arrêté, même à version inchangée, après un redémarrage isolé de l’assistant, par `docker compose up -d --force-recreate`, après fin de lecture). Ne pas recréer sous un autre nom de projet, car les volumes nommés en dépendent. Une fois prepare terminé avec code 0 et les quatre services actifs et sains, vérifier la version dans le dashboard, l'identité, la présence du montage et la lecture. Le retour arrière utilise le dernier Compose épinglé autonome et sa sauvegarde de données compatible.
 
-Canal facultatif : une balise de série `nas-v2` suit les versions compatibles. Sur un gestionnaire qualifié, la mise à jour du projet utilise le tag de canal sans réimporter le Compose ; cette opération repose sur la confiance dans le registre, le gestionnaire ne vérifie pas automatiquement la signature du manifeste ShareMux. Le digest épinglé vérifié reste la voie de référence pour l'authenticité. Les variantes avec changement de topologie nécessitent une nouvelle procédure documentée. UGOS documente Docker → Project → Update ; les versions DSM diffèrent, notamment détection de latest et support des attributs Compose. La compatibilité effective est limitée aux versions testées dans le rapport de recette.
+Pour activer les mises à jour directement dans Docker sur un projet existant qui référence une empreinte fixe (`@sha256:…`), ouvrez une seule fois l’éditeur de configuration du projet et remplacez la référence d’image sur la ligne `x-image: &image` par `ghcr.io/sharemux/runtime:nas-v2`. Appliquez au même projet, en conservant les réglages et les volumes. Ensuite, lancez les mises à jour du projet depuis le gestionnaire Docker. Cette procédure utilise la confiance dans le registre Docker ; la vérification indépendante par Compose épinglé reste disponible. Les variantes avec changement de topologie nécessitent une nouvelle procédure documentée. UGOS documente Docker → Project → Update ; les versions DSM diffèrent, notamment détection de latest et support des attributs Compose. La compatibilité effective est limitée aux versions testées dans le rapport de recette.
 
 </details>
 
