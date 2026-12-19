@@ -11,11 +11,11 @@ Sharemux s’installe sur un NAS ou un serveur x86-64 avec Docker Compose et FUS
 
 Une fois connecté, lancez le test de débit depuis le dashboard pour permettre aux autres participants de lire vos médias. Le test de stockage peut être lancé lorsqu’ils sont présents.
 
-## Ajouter la bibliothèque à Plex ou Jellyfin
+## Ajouter Sharemux à votre bibliothèque multimédia
 
-Ajoutez les dossiers Films, Séries et Animés indiqués sur le dashboard Sharemux.
+Dans votre serveur ou lecteur multimédia, ajoutez les dossiers Films, Séries et Animés indiqués sur le dashboard Sharemux.
 
-Si Plex ou Jellyfin fonctionne dans Docker, rendez d’abord le dossier de la bibliothèque Sharemux accessible en lecture seule dans son conteneur. Utilisez ensuite les chemins correspondants dans le serveur média.
+Si votre application multimédia fonctionne dans Docker, rendez le dossier de la bibliothèque Sharemux accessible en lecture seule dans son conteneur. Utilisez ensuite les chemins correspondants.
 
 ## Paramètres d’installation
 
