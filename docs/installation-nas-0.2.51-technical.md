@@ -2,6 +2,21 @@
 
 Prérequis : NAS ou serveur Linux x86-64 avec Docker Compose compatible, FUSE fonctionnel, compte ordinaire propriétaire des dossiers médias et dossier de bibliothèque dédié. Les données se trouvent dans les volumes persistants du projet. Le participant administre Docker depuis son NAS ou son terminal. Les cinq services sont créés directement par Compose.
 
+## Réglages du projet
+
+Dans les paramètres du projet Docker ou dans le fichier Compose, renseignez les valeurs suivantes avant de démarrer. Les noms des réglages correspondent aux variables utilisées dans le fichier.
+
+| Réglage | Valeur à renseigner |
+| --- | --- |
+| SHAREMUX_NAS_ADDRESS | Adresse IPv4 locale de votre NAS. |
+| SHAREMUX_MEDIA_DIR | Emplacement du dossier où se trouvent vos médias. |
+| SHAREMUX_LIBRARY_DIR | Emplacement d'un dossier vide créé pour la bibliothèque ShareMux. |
+| SMX_UID et SMX_GID | Identifiants numériques du compte qui possède les dossiers. |
+
+Pour les deux identifiants numériques, ouvrez une session de terminal sur le NAS avec le compte concerné et exécutez `id -u` puis `id -g`. Si vous ne disposez pas d'un accès au terminal, demandez ces valeurs à l'administrateur du NAS. Les valeurs par défaut sont 1000 et 1000 et ne conviennent que si elles correspondent au compte choisi.
+
+Le dossier de bibliothèque doit appartenir à ce compte, avec des droits 0755 ou 0700. Configurez deux dossiers distincts et existants, sans lien symbolique, hors des dossiers système. Consultez les conditions de montage ci-dessous pour les autres cas.
+
 ## Installation
 
 Pour effectuer les contrôles indépendants ou utiliser les outils techniques, télécharger le [kit de vérification signé](verification-nas-0.2.51.md) dans un dossier neuf. Suivre les instructions OpenSSL des sommes signées à l'aide de la clé publique de confiance préexistante. Après authentification des outils, vérifier le manifeste signé et l’empreinte du Compose. Créer avant l’import les deux dossiers dédiés et vérifier leurs chemins canoniques sur le NAS. Le Compose refuse de créer automatiquement un chemin hôte manquant. Sur Linux, exécuter l’outil de contrôle déjà authentifié avec python3 -I -B nas_standard_paths.py --project-dir <dossier-du-projet> --library <dossier-bibliothèque> --media <dossier-médias>. Indiquer des chemins absolus ou relatifs au projet. Pour un gestionnaire graphique, confirmer ces mêmes conditions dans la gestion des dossiers du NAS avant l’import. Importer le YAML dans un nouveau projet Docker sur le NAS. Ne modifier que les paramètres d'installation (adresse locale du NAS, UID/GID, dossier des médias et dossier de bibliothèque). Choisir des chemins canoniques distincts, appartenant au compte défini, sans lien symbolique, dossier système ni montage imbriqué inscriptible sous les sources. Garder le dossier de bibliothèque dédié, appartenant à l’UID/GID configuré, avec des droits sans écriture pour le groupe ou les autres (0755 ou 0700 sous Linux) ; monter les médias en lecture seule. Ouvrir l'adresse affichée dans les journaux de l'assistant et terminer l'inscription. Sur Linux, dans le dossier du projet, `docker compose up -d`. Sur UGOS ouvrir Docker → Project → Create. Sur Synology utiliser Container Manager → Project. Vérifier les prérequis de chaque modèle/version. Utiliser le parcours par digest ci-dessous si le gestionnaire ne sait pas appliquer correctement le projet complet.

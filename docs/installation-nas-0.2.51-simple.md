@@ -1,26 +1,20 @@
-# Installer ShareMux sur un NAS ou un serveur Linux
+# Installer ShareMux sur votre NAS
 
-ShareMux fonctionne avec Docker Compose sur NAS et Linux x86-64. Le montage de bibliothèque requiert FUSE.
-
-## Nouvelle installation
+## Installation
 
 1. Téléchargez [compose.yaml](https://github.com/Sharemux/releases/download/v0.2.51-docker-r2/compose.yaml).
-2. Créez ou identifiez le dossier de vos médias et créez un dossier dédié à la bibliothèque ShareMux. Utilisez deux chemins distincts non système, sans lien symbolique. Le dossier de bibliothèque doit appartenir au compte configuré, être réservé à ce montage et accessible en écriture à son propriétaire uniquement (droits 0755 ou 0700). Évitez les montages inscriptibles imbriqués sous les dossiers médias, qui seront montés en lecture seule.
-3. Dans le gestionnaire Docker du NAS, créez un projet Compose et importez le fichier. Renseignez l'adresse IPv4 locale du NAS (`SHAREMUX_NAS_ADDRESS`), les chemins des médias (`SHAREMUX_MEDIA_DIR`) et de la bibliothèque (`SHAREMUX_LIBRARY_DIR`), ainsi que les identifiants du compte propriétaire (`SMX_UID`, `SMX_GID`).
-4. Démarrez le projet. Ouvrez le lien d'inscription affiché dans les logs du service `assistant`. Par défaut, l'assistant utilise le port 19371 et le dashboard le port 19372.
+2. Dans le gestionnaire de fichiers de votre NAS, créez un dossier vide « Bibliothèque ShareMux ». Vos films et séries restent dans leur dossier habituel.
+3. Ouvrez le gestionnaire Docker de votre NAS. Créez un projet et importez le fichier Compose. Indiquez l'adresse de votre NAS, le dossier de vos médias, le dossier de la bibliothèque et le compte qui possède le dossier de bibliothèque. [Aide pour renseigner ces réglages](installation-nas-0.2.51-technical.md#réglages-du-projet).
+4. Démarrez le projet. Dans les journaux (Logs) du service assistant, ouvrez le lien d'inscription et suivez les étapes affichées à l'écran.
 
-Sous Linux, vous pouvez aussi démarrer le projet avec `docker compose up -d` depuis le dossier du projet. Le fichier Compose référence une image par son empreinte exacte.
+Une fois votre inscription approuvée, vous pouvez accéder au tableau de bord et utiliser votre bibliothèque.
 
 ## Mises à jour
 
-Lorsque la ligne « Mise à jour » du dashboard indique une nouvelle version, terminez les lectures en cours et sauvegardez le projet et ses données. Téléchargez le Compose de la nouvelle version et appliquez-le au projet existant depuis le gestionnaire Docker, avec le même nom, les mêmes réglages et les mêmes volumes. Vérifiez ensuite la version, le montage de la bibliothèque et la lecture.
+Le tableau de bord vous informe lorsqu'une nouvelle version est disponible. Terminez vos lectures, sauvegardez vos données, puis téléchargez le nouveau Compose et appliquez-le au projet existant dans le gestionnaire Docker. Conservez son nom, ses réglages et ses données. [Aide pour les mises à jour](installation-nas-0.2.51-technical.md#mise-à-jour-courante).
 
-Si votre gestionnaire Docker prend correctement en charge la mise à jour d'un projet avec une balise mobile, le canal `nas-v2` offre aussi ce parcours. Consultez le [guide technique](installation-nas-0.2.51-technical.md#mise-à-jour-courante) pour le configurer et comprendre le contrôle de l'empreinte.
+Si ShareMux est déjà installé en version 0.2.48, 0.2.49 ou 0.2.50, suivez la [procédure de transition](installation-nas-0.2.51-technical.md#transition-dune-installation-0250-avec-gestionnaire) pour conserver vos données.
 
-## Installation ShareMux existante
+ShareMux est prévu pour les NAS et serveurs Linux x86-64 compatibles. Le parcours est testé sur Debian. La validation sur les NAS UGreen et Synology reste à réaliser.
 
-Le passage depuis la 0.2.50 nécessite de retirer son ancien gestionnaire de mises à jour et de préserver les volumes existants. Suivez la [procédure de transition](installation-nas-0.2.51-technical.md#transition-dune-installation-0250-avec-gestionnaire) avant d'appliquer le nouveau Compose. Le guide couvre aussi les versions 0.2.48 et 0.2.49, la sauvegarde et le retour arrière.
-
-Le parcours a été testé sur Debian x86-64. Les interfaces UGreen et Synology restent à qualifier sur le matériel.
-
-Pour une vérification cryptographique indépendante du Compose, consultez le [guide de vérification des fichiers](verification-nas-0.2.51.md). Il contient le kit signé et les commandes de contrôle.
+[Guide technique et installation sous Linux](installation-nas-0.2.51-technical.md) · [Vérification des fichiers](verification-nas-0.2.51.md)
