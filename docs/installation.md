@@ -4,7 +4,7 @@ Pour une nouvelle installation sur NAS ou Linux, utilisez la version NAS actuell
 
 ## Installation sur NAS ou Linux
 
-1. Téléchargez [compose.yaml](https://github.com/Sharemux/releases/releases/download/v0.2.52/compose.yaml).
+1. Téléchargez [compose.yaml](https://github.com/Sharemux/releases/releases/download/v0.2.53/compose.yaml).
 2. Dans le gestionnaire de fichiers de votre NAS, créez un dossier vide « Bibliothèque ShareMux ». Vos films et séries restent dans leur dossier habituel.
 3. Ouvrez le gestionnaire Docker de votre NAS. Créez un projet et importez le fichier Compose. Indiquez l'adresse de votre NAS, le dossier de vos médias, le dossier de la bibliothèque et le compte qui possède le dossier de bibliothèque. [Aide pour renseigner ces réglages](#réglages-du-projet-nas).
 4. Démarrez le projet. Dans les journaux (Logs) du service assistant, ouvrez le lien d'inscription et suivez les étapes affichées à l'écran.
@@ -207,7 +207,7 @@ Le Compose de la release officielle suffit à la procédure d’installation sta
 ### Vérification cryptographique
 
 
-Obtenir la clé publique du projet par un canal de confiance préexistant. Télécharger le [kit de vérification signé](https://raw.githubusercontent.com/Sharemux/releases/v0.2.52/verification/nas-standard/0.2.52/verification-kit.zip). Extraire ses onze fichiers dans un dossier neuf sur un poste Linux de confiance. Conserver la clé de confiance en dehors de ce dossier. Exécuter les commandes du système suivant avant tout programme téléchargé. Le contenu du dossier doit correspondre exactement aux onze fichiers du kit, sans sous-répertoire ni lien symbolique.
+Obtenir la clé publique du projet par un canal de confiance préexistant. Télécharger le [kit de vérification signé](https://raw.githubusercontent.com/Sharemux/releases/v0.2.53/verification/nas-standard/0.2.53/verification-kit.zip). Extraire ses onze fichiers dans un dossier neuf sur un poste Linux de confiance. Conserver la clé de confiance en dehors de ce dossier. Exécuter les commandes du système suivant avant tout programme téléchargé. Le contenu du dossier doit correspondre exactement aux onze fichiers du kit, sans sous-répertoire ni lien symbolique.
 
 ```sh
 set -eu
