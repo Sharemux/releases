@@ -4,7 +4,7 @@ Sharemux s’installe sur un NAS ou un serveur x86-64 avec Docker Compose et FUS
 
 ## Installation
 
-1. Téléchargez le fichier [compose.yaml](https://github.com/Sharemux/releases/releases/download/v0.2.54/compose.yaml).
+1. Téléchargez le fichier [compose.yaml](https://github.com/Sharemux/releases/releases/download/v0.2.55/compose.yaml).
 2. Créez un dossier vide pour la bibliothèque Sharemux, distinct de celui de vos médias.
 3. Dans le gestionnaire Docker de votre NAS, créez un projet, importez le fichier et renseignez l’adresse locale du NAS, les dossiers des médias et de la bibliothèque, ainsi que le compte utilisé. [Aide pour les paramètres](#paramètres-dinstallation).
 4. Démarrez le projet. Docker télécharge l’image. Ouvrez le lien affiché dans les journaux du service `assistant`, suivez les étapes et attendez la validation de votre inscription.
@@ -46,6 +46,6 @@ Le compte utilisé doit pouvoir lire les médias et posséder le dossier de bibl
 
 - [Aide technique, montage Docker et récupération du lien d’inscription](https://github.com/Sharemux/releases/blob/v0.2.53/docs/installation.md#réglages-du-projet-nas)
 - [Installation classique 0.2.47](https://github.com/Sharemux/releases/blob/v0.2.53/docs/installation.md#installation-classique-windows-et-linux)
-- [Vérification des fichiers](https://github.com/Sharemux/releases/raw/main/verification/nas-standard/0.2.54/verification-kit.zip)
+- [Vérification des fichiers](https://github.com/Sharemux/releases/raw/main/verification/nas-standard/0.2.55/verification-kit.zip)
 
 </details>
